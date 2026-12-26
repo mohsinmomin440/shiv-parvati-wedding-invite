@@ -2,6 +2,8 @@
 
 An animated, responsive wedding invitation website with a Shiv-Parvati and Kailash theme.
 
+Live site: https://mohsinmomin440.github.io/shiv-parvati-wedding-invite/
+
 ## Features
 
 - "Tap to Enter" opening screen with a Kailash twilight hero
