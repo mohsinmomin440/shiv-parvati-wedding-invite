@@ -3,6 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Check, Copy, ExternalLink } from 'lucide-react';
 import { Reveal } from './Shared';
+import { Letters } from './Motion';
 import { WEDDING_DATA } from '../data/weddingData';
 
 function createCustomPinIcon() {
@@ -98,9 +99,9 @@ export default function VenueMapSection({ activeVenueId, onSelectVenue }) {
   return (
     <section id="venue-map" className="relative -mt-px w-full bg-gradient-to-b from-[#e6dcf2] to-[#dccff0] px-4 pt-14 pb-20 sm:px-8 sm:pt-20 sm:pb-28">
       <div className="mx-auto max-w-[68.75rem]">
-        <Reveal as="h2" className="font-garamond text-center text-[clamp(2.2rem,4.4vw,3.6rem)] leading-tight font-semibold text-balance text-[#2b3a9c]">
-          {venuesHeading}
-        </Reveal>
+        <h2 className="font-gilda text-center text-[clamp(2.2rem,4.4vw,3.6rem)] leading-tight  text-balance text-[#2b3a9c]">
+          <Letters text={venuesHeading} stagger={0.025} />
+        </h2>
 
         <div className="mx-auto mt-8 grid max-w-[47.5rem] grid-cols-2 gap-2.5 sm:mt-10 sm:grid-cols-4 sm:gap-3">
           {venues.map((venue) => {
@@ -121,7 +122,7 @@ export default function VenueMapSection({ activeVenueId, onSelectVenue }) {
           })}
         </div>
 
-        <Reveal className="mt-7 grid overflow-hidden rounded-2xl border-2 border-[#d9ab52] bg-[#fdf9f0] shadow-[0_20px_44px_rgba(62,50,112,0.2)] md:grid-cols-[1.45fr_1fr]">
+        <Reveal y={90} className="mt-7 grid overflow-hidden rounded-2xl border-2 border-[#d9ab52] bg-[#fdf9f0] shadow-[0_20px_44px_rgba(62,50,112,0.2)] md:grid-cols-[1.45fr_1fr]">
           <div className="relative z-0 h-[min(20rem,80svh)] md:h-full md:min-h-[min(27.5rem,80svh)]">
             <div ref={mapContainerRef} className="h-full w-full" />
           </div>

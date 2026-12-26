@@ -7,7 +7,11 @@ import HeroSequence from './components/HeroSequence';
 import InvocationSection from './components/InvocationSection';
 import EventsSection from './components/EventsSection';
 import ShivlingWaterfallSection from './components/ShivlingWaterfallSection';
-import CoupleAndGallerySection from './components/CoupleAndGallerySection';
+import CoupleSection from './components/CoupleSection';
+import HandsSection from './components/HandsSection';
+import GallerySection from './components/GallerySection';
+import { CloudSeam, ScrollProgress } from './components/Motion';
+import { startSmoothScroll } from './lib/smooth';
 import VenueMapSection from './components/VenueMapSection';
 import RsvpSection from './components/RsvpSection';
 import CountdownSection from './components/CountdownSection';
@@ -25,7 +29,9 @@ export default function App() {
   useEffect(() => {
     const el = document.documentElement;
     el.style.overflow = entered ? '' : 'hidden';
+    const stop = entered ? startSmoothScroll() : null;
     return () => {
+      stop?.();
       el.style.overflow = '';
     };
   }, [entered]);
@@ -34,18 +40,25 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen w-full overflow-x-clip bg-[#28307a]">
         <EntryGate onEnter={() => setEntered(true)} />
+        <ScrollProgress />
         {entered && <MusicToggle startWhen={entered} />}
         {entered && <FallingPetals count={6} />}
 
         <main>
           <HeroSequence entered={entered} />
+          <CloudSeam />
           <InvocationSection />
+          <CloudSeam />
           <EventsSection onSelectVenue={setActiveVenueId} />
+          <CloudSeam />
           <ShivlingWaterfallSection />
-          <CoupleAndGallerySection />
+          <CoupleSection />
+          <HandsSection />
+          <GallerySection />
           <CountdownSection />
           <VenueMapSection activeVenueId={activeVenueId} onSelectVenue={setActiveVenueId} />
           <RsvpSection />
+          <CloudSeam />
           <ClosingFooter />
         </main>
       </div>

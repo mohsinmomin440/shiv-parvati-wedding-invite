@@ -20,6 +20,13 @@ export const WEDDING_DATA = {
     monthYear: 'August 2026',
   },
 
+  heroBlessing: {
+    mantra: '॥ ॐ नमः शिवाय ॥',
+    line: 'With the blessings of Shiv and Parvati, two souls become one',
+  },
+
+  handsLine: 'Two hands, one promise, for every lifetime',
+
   // Live countdown target. Set this to the real ceremony date & time.
   countdownTargetISO: '2027-02-03T18:00:00+05:30',
 

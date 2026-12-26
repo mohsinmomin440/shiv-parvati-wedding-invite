@@ -18,7 +18,7 @@ export function Reveal({ as = 'div', delay = 0, y = 28, className = '', children
   );
 }
 
-const ARCH =
+export const ARCH_PATH =
   'M0.5,0 C0.475,0.05 0.39,0.075 0.31,0.1 C0.2,0.135 0.17,0.165 0.12,0.195 C0.05,0.235 0,0.26 0,0.33 L0,1 L1,1 L1,0.33 C1,0.26 0.95,0.235 0.88,0.195 C0.83,0.165 0.8,0.135 0.69,0.1 C0.61,0.075 0.525,0.05 0.5,0 Z';
 
 /** Temple-arch picture frame with a double gold border */
@@ -29,7 +29,7 @@ export function ArchPhoto({ src, alt, className = '', imgClassName = '' }) {
     <div className={`relative aspect-[3/4] w-full drop-shadow-[0_22px_34px_rgba(52,40,110,0.28)] ${className}`}>
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <clipPath id={id} clipPathUnits="objectBoundingBox">
-          <path d={ARCH} />
+          <path d={ARCH_PATH} />
         </clipPath>
       </svg>
       <div className="absolute inset-0 bg-[linear-gradient(135deg,#f7dc96,#c9933a_40%,#f3d286_65%,#b9812c)]" style={clip} />

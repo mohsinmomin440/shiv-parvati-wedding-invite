@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown, Phone } from 'lucide-react';
 import bridalFootGarland from '../assets/bridal-foot-garland.webp';
-import { ArchPhoto, Reveal } from './Shared';
+import { ArchPhoto } from './Shared';
+import { Parallax } from './Motion';
 import { LotusDivider, RsvpFrame, TrishulDamruCrest } from './VideoOrnaments';
 import { WEDDING_DATA } from '../data/weddingData';
 
@@ -29,14 +30,14 @@ export default function RsvpSection() {
   };
 
   return (
-    <section id="rsvp" className="relative -mt-px w-full bg-gradient-to-b from-[#dccff0] to-[#d3c8ea] px-4 pt-8 pb-24 sm:px-8 sm:pt-12 sm:pb-28">
+    <section id="rsvp" className="relative -mt-px w-full overflow-x-clip bg-gradient-to-b from-[#dccff0] to-[#d3c8ea] px-4 pt-8 pb-[28svh] sm:px-8 sm:pt-12 sm:pb-[26svh]">
       <div className="mx-auto grid max-w-[72.5rem] items-center gap-40 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] md:gap-8 lg:gap-16">
-      <Reveal className="mx-auto w-full max-w-[min(27.5rem,72svh)] px-3 sm:px-0">
+      <Parallax speed={0.22} rotate={3} className="mx-auto w-full max-w-[min(27.5rem,72svh)] px-3 sm:px-0">
         <ArchPhoto src={bridalFootGarland} alt="Lord Shiva's hands cradling Goddess Parvati's mehndi-adorned foot with a floral garland" imgClassName="object-[50%_60%]" />
-      </Reveal>
+      </Parallax>
       <motion.div
-        initial={{ opacity: 0, y: 36 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 90, scale: 0.94 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.9, ease: 'easeOut' }}
         className="relative mx-auto w-full max-w-[41.25rem]"

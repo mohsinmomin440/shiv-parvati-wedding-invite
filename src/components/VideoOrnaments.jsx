@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import { motion } from 'framer-motion';
 
 /* ------------------------------------------------------------------ */
 /* Path helpers: describe the LEFT half of a symmetric frame, starting */
@@ -532,7 +533,18 @@ export function InvocationArch({ className = '' }) {
         <path d="M282 122 L276 142" />
         <path d="M578 122 L584 142" />
       </g>
-      <path d={ridge} fill="none" stroke={`url(#${gold})`} strokeWidth="3.5" strokeLinejoin="round" />
+      {/* the golden ridge draws itself */}
+      <motion.path
+        d={ridge}
+        fill="none"
+        stroke={`url(#${gold})`}
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+        initial={{ pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 2.2, ease: 'easeInOut' }}
+      />
     </svg>
   );
 }
